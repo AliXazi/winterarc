@@ -11,6 +11,7 @@
     "/static/*",
     "/sitemap.xml",
     "/robots.txt",
+    "/ads.txt",
     "/favicon.ico"
   ]
 }

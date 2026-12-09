@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>How the 90-Day Winter Arc Works — Rules, Tracking &amp; Streaks | WINTER ARC</title>
+<meta name="description" content="How the 90-day Winter Arc protocol works: why 90 days, setting a Level 1 baseline, the Stat Polygon math, daily tracking, streaks and missed days, and custom arc lengths."/>
+<link rel="canonical" href="https://winterarc.online/guides/90-day-winter-arc"/>
+<meta name="google-adsense-account" content="ca-pub-6587492738484681"/>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6587492738484681" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How the 90-Day Winter Arc Works — Rules, Tracking & Streaks","description":"Why 90 days, the Level 1 baseline, Stat Polygon math, daily tracking, streaks and custom arc lengths.","author":{"@type":"Organization","name":"WINTER ARC","url":"https://winterarc.online"},"publisher":{"@type":"Organization","name":"WINTER ARC","logo":{"@type":"ImageObject","url":"https://winterarc.online/static/icon.png"}},"datePublished":"2026-09-07","dateModified":"2026-09-07","mainEntityOfPage":"https://winterarc.online/guides/90-day-winter-arc"}</script>
+<link rel="icon" href="/static/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://winterarc.online/guides/90-day-winter-arc">
+<meta property="og:title" content="How the 90-Day Winter Arc Works — Rules, Tracking & Streaks">
+<meta property="og:description" content="Why 90 days, the Level 1 baseline, Stat Polygon math, daily tracking, streaks and custom arc lengths.">
+<meta property="og:image" content="https://winterarc.online/static/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://winterarc.online/static/icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9FW8QP6J7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9FW8QP6J7G');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500&family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--canvas:#000000;--surface-card:#141414;--hairline:#262626;--hairline-strong:#3a3a3a;--text:#ffffff;--body:#cccccc;--body-strong:#e6e6e6;--muted:#999999;--muted-soft:#666666;}
+  *{box-sizing:border-box} html,body{height:100%} body{margin:0;background:var(--canvas);color:var(--text);font-family:"Cormorant Garamond",serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px} @media(max-width:768px){.wrap{padding:0 16px}}
+  header{position:sticky;top:0;z-index:20;min-height:56px;background:var(--canvas);border-bottom:1px solid var(--hairline);display:flex;align-items:center;padding:8px 0}
+  header .wrap{width:100%} .header-inner{padding:0} .title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand h1{margin:0;font-family:"Saira Condensed",sans-serif;font-weight:400;font-size:14px;letter-spacing:6px;text-transform:uppercase;line-height:1}
+  .brand h1 a{color:var(--text);text-decoration:none}
+  .brand p{margin:4px 0 0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{appearance:none;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;height:32px;border-radius:9999px;background:transparent;color:var(--text);border:1px solid var(--text);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .15s,color .15s}
+  .btn:hover{background:var(--text);color:#000}
+  .btn.primary{background:var(--text);color:#000} .btn.primary:hover{background:transparent;color:var(--text)}
+  @media(max-width:768px){header{padding:12px 0} .title-row{flex-direction:column;align-items:stretch;gap:12px} .brand h1{font-size:13px;letter-spacing:5px} .brand p{font-size:10px;letter-spacing:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .header-actions{gap:6px}}
+  footer{padding:48px 0 64px;border-top:1px solid var(--hairline);margin-top:40px}
+  .footer-row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  .footer-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap} .footer-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  .footer-links a:hover{color:var(--text);border-bottom-color:var(--text)} .footer-links a.active{color:var(--text);border-bottom-color:var(--text)} .footer-links span{color:var(--hairline-strong)}
+  .footer-bottom{margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted-soft);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+  @media(max-width:768px){footer{padding:32px 0 40px} .footer-row{flex-direction:column;align-items:flex-start;gap:12px} .footer-bottom{flex-direction:column;gap:8px}}
+  .legal-wrap{max-width:760px;margin:0 auto;padding:64px 40px 80px} @media(max-width:768px){.legal-wrap{padding:40px 20px 60px}}
+  .legal-wrap h1{font-family:"Saira Condensed",sans-serif;font-size:34px;letter-spacing:2px;text-transform:uppercase;font-weight:400;margin:0 0 8px;line-height:1.15} @media(max-width:768px){.legal-wrap h1{font-size:26px}}
+  .legal-wrap .legal-meta{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+  .legal-wrap h2{font-family:"Saira Condensed",sans-serif;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;font-weight:400;margin:36px 0 12px;padding-top:24px;border-top:1px solid var(--hairline)}
+  .legal-wrap p,.legal-wrap li{font-family:"Cormorant Garamond",serif;font-size:16px;line-height:1.75;color:var(--body)}
+  .legal-wrap ul{padding-left:20px} .legal-wrap li{margin-bottom:8px} .legal-wrap a{color:#c3d9f3;text-decoration:underline;text-underline-offset:3px}
+  .legal-wrap .lead{font-size:18px;color:var(--body-strong)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--hairline);padding:8px 14px;margin-bottom:24px}
+  .back-link:hover{color:var(--text);border-color:var(--text)}
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
+  .callout{border:1px solid var(--hairline);background:var(--surface-card);padding:16px 20px;margin:16px 0}
+  .callout p{margin:0;color:var(--body);font-size:15px}
+  .toc{border:1px solid var(--hairline);background:transparent;padding:16px 20px;margin:16px 0 28px}
+  .toc p{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .toc ol{margin:0;padding-left:18px} .toc li{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--body);margin-bottom:6px}
+  .toc a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--hairline);padding-bottom:1px}
+  .toc a:hover{color:var(--text);border-bottom-color:var(--text)}
+  .related{border-top:1px solid var(--hairline);margin-top:40px;padding-top:20px}
+  .related p{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><div class="header-inner"><div class="title-row">
+    <div class="brand"><h1><a href="/">WINTER ARC</a></h1><p>Focus • Discipline • Execution</p></div>
+    <div class="header-actions"><a class="btn" href="/guides">← All guides</a><a class="btn primary" href="/arc">Start Your Arc →</a></div>
+  </div></div></div>
+</header>
+<main class="legal-wrap">
+  <a class="back-link" href="/guides">← All guides</a>
+  <h1>How the 90-Day Winter Arc Works</h1>
+  <div class="legal-meta">The method · 7 min read · Updated Sep 2026</div>
+
+  <p class="lead">Ninety days is long enough to see real change and short enough to keep the finish line in view. This is how the 90-day Winter Arc protocol works end to end — from choosing your arc to the Stat Polygon math, daily tracking, and what happens when you miss a day.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#why">Why 90 days</a></li>
+      <li><a href="#setup">Choosing your arc &amp; Level 1 baseline</a></li>
+      <li><a href="#daily">Daily tracking &amp; the progress bar</a></li>
+      <li><a href="#polygon">The Stat Polygon math</a></li>
+      <li><a href="#streak">Streaks &amp; missed days</a></li>
+      <li><a href="#custom">Custom arc lengths</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="why">Why 90 Days</h2>
+  <p>The classic winter arc runs about <strong>October 1 to January 1</strong> — roughly 90 days. That length is popular for practical reasons. It is long enough for habits to compound and for visible physical and skill progress, but short enough that the end is always tangible. Ninety days also maps neatly onto a season, which gives the challenge a natural frame: you start as the year winds down and finish at its turn.</p>
+  <p>Most people who fail at self-improvement fail because the goal is either too short to matter or too long to feel real. Ninety days sits in the productive middle. You can hold the entire timeline in your head, which makes it easier to commit.</p>
+
+  <h2 id="setup">Choosing Your Arc &amp; Level 1 Baseline</h2>
+  <p>On <a href="/arc">winterarc.online/arc</a> the first thing you do is choose your arc. The <strong>90-day Standard Arc</strong> is recommended, but you can pick any custom length from 7 to 365 days. Your choice sets the countdown, the streak target, and how much each completed task adds to your stats.</p>
+  <p>Next comes <strong>Level 1</strong>: you rate yourself from 1 to 10 on each stat — things like Training, Deep Work, Reading, and Recovery. Be honest. This baseline seeds your radar chart and defines your starting point. If you inflate it, every gain feels meaningless; if you undersell it, you will overshoot too fast. The point is a truthful snapshot of where you are today, so that ninety days from now the growth is real and visible.</p>
+
+  <div class="callout"><p><strong style="color:var(--text)">Tip:</strong> Your stats are editable. You can rename, add, or remove them later (keeping at least three) and reassign tasks, so the polygon reflects what you actually care about.</p></div>
+
+  <h2 id="daily">Daily Tracking &amp; the Progress Bar</h2>
+  <p>Each day your dashboard shows your tasks grouped into cards — by default Health Infrastructure, Skill Development, and Academic Prep. Checking a task does several things at once:</p>
+  <ul>
+    <li>It ticks the task and updates your <strong>daily progress bar</strong> instantly.</li>
+    <li>It adds a small amount to the linked stat, refreshing the <strong>Stat Polygon</strong>.</li>
+    <li>It updates your level badge (the average of your stats).</li>
+    <li>If it completes a 100% day, it advances your <strong>streak</strong>.</li>
+  </ul>
+  <p>Everything saves automatically — locally in your browser if you are not signed in, or to the cloud when you sign in with Google. There is no “submit” step and no friction between doing the work and recording it.</p>
+
+  <h2 id="polygon">The Stat Polygon Math</h2>
+  <p>The Stat Polygon is a radar chart scored 0–10. Each check adds an increment to its stat, and the increment scales with your arc length so the total growth stays balanced:</p>
+  <ul>
+    <li>The base increment is <strong>9 ÷ arc days</strong>, clamped between 0.02 and 0.50.</li>
+    <li>On a 90-day arc that is about <strong>+0.10 per check</strong>.</li>
+    <li>On a 30-day arc it is about +0.30; on a 7-day arc it hits the 0.50 cap; on a 365-day arc it is about +0.02.</li>
+    <li>Stats are capped at 10 and floored at 1. Unchecking a task subtracts the same amount.</li>
+  </ul>
+  <p>This design means a shorter, more intense arc moves your polygon faster, while a longer arc rewards patience. Either way the shape of your radar becomes an honest picture of where you have put your effort.</p>
+
+  <h2 id="streak">Streaks &amp; Missed Days</h2>
+  <p>A streak is the number of <strong>consecutive 100% days</strong>. When you complete every task in a day, that date is stamped as your last perfect day. Complete everything again the next day and the streak increments. As long as the previous perfect day was yesterday, the run continues.</p>
+  <p>If you miss a full day, the next day you open the app your streak resets to zero. That is the only penalty — your stats, tasks, and polygon remain. You keep all the progress you earned; you just start a new run. This keeps the streak honest and makes the cost of a missed day real without wiping out weeks of work.</p>
+
+  <div class="callout"><p><strong style="color:var(--text)">Note:</strong> The checklist resets each new day (UTC). Yesterday's ticks never carry over, so every day is a clean slate and a fresh chance to keep the run alive.</p></div>
+
+  <h2 id="custom">Custom Arc Lengths</h2>
+  <p>Ninety days is the standard, but it is not a cage. Before onboarding you can choose any length from <strong>7 to 365 days</strong>. A 30-day starter arc is a great way to build momentum; a 120-day extended arc suits a longer project; a 7-day sprint can break a plateau. Your chosen length saves to the cloud and localStorage and persists across devices and resets.</p>
+  <p>Whatever you pick, your header always shows <em>DAY X OF Y — Z REMAINING</em>, so the end is never a mystery.</p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="/arc">Start your Winter Arc →</a>
+    <a class="btn" href="/guides/winter-arc-vs-75-hard">Compare to 75 Hard</a>
+  </div>
+
+  <div class="related">
+    <p>Keep reading</p>
+    <ul>
+      <li><a href="/guides/what-is-winter-arc">What Is the Winter Arc Challenge?</a></li>
+      <li><a href="/guides/winter-arc-vs-75-hard">Winter Arc vs 75 Hard: Which Fits You?</a></li>
+      <li><a href="/faq">Winter Arc FAQ — top 10 questions</a></li>
+    </ul>
+  </div>
+</main>
+<footer class="wrap">
+  <div class="footer-row">
+    <span>© Winter Arc — Stay locked in.</span>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/about">About</a><span>·</span>
+      <a class="active" href="/guides">Guides</a><span>·</span>
+      <a href="/faq">FAQ</a><span>·</span>
+      <a href="/terms">Terms</a><span>·</span>
+      <a href="/privacy">Privacy</a><span>·</span>
+      <a href="/contact">Contact</a>
+    </nav>
+    <span><a href="/" style="text-decoration:none">Back to Protocol →</a></span>
+  </div>
+  <div class="footer-bottom"><span>Your data, your discipline.</span><span>Winter Arc Protocol</span></div>
+</footer>
+</body>
+</html>

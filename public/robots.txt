@@ -2,3 +2,12 @@ User-agent: *
 Allow: /
 Disallow: /static/
 Sitemap: https://winterarc.online/sitemap.xml
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /

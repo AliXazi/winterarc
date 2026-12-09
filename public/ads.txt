@@ -1,0 +1,3 @@
+# ads.txt for winterarc.online
+# Publisher ID from the approved AdSense account (same account as pharmguess).
+google.com, ca-pub-6587492738484681, DIRECT, f08c47fec0942fa0

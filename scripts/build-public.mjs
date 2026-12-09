@@ -25,6 +25,20 @@ if (fs.existsSync(path.join(root, 'templates', 'faq.html'))) {
   fs.copyFileSync(path.join(root, 'templates', 'faq.html'), path.join(pub, 'faq.html'));
 }
 
+// 2b. Content pages (About, Contact)
+['about', 'contact'].forEach((name) => {
+  const src = path.join(root, 'templates', `${name}.html`);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(pub, `${name}.html`));
+});
+
+// 2c. Guides hub + articles
+const guidesSrc = path.join(root, 'templates', 'guides');
+if (fs.existsSync(guidesSrc)) {
+  const pubGuides = path.join(pub, 'guides');
+  fs.mkdirSync(pubGuides, { recursive: true });
+  fs.cpSync(guidesSrc, pubGuides, { recursive: true });
+}
+
 // 3. Static assets
 const pubStatic = path.join(pub, 'static');
 const srcStatic = path.join(root, 'static');
@@ -45,6 +59,9 @@ if (fs.existsSync(path.join(root, 'sitemap.xml'))) {
 if (fs.existsSync(path.join(root, 'robots.txt'))) {
   fs.copyFileSync(path.join(root, 'robots.txt'), path.join(pub, 'robots.txt'));
 }
+if (fs.existsSync(path.join(root, 'ads.txt'))) {
+  fs.copyFileSync(path.join(root, 'ads.txt'), path.join(pub, 'ads.txt'));
+}
 
 // 5. Cloudflare Pages headers & routes
 fs.writeFileSync(
@@ -58,7 +75,7 @@ fs.writeFileSync(
     {
       version: 1,
       include: ['/api/*', '/auth/*', '/health', '/admin', '/admin/*'],
-      exclude: ['/static/*', '/sitemap.xml', '/robots.txt', '/favicon.ico'],
+      exclude: ['/static/*', '/sitemap.xml', '/robots.txt', '/ads.txt', '/favicon.ico'],
     },
     null,
     2
