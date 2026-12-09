@@ -1,9 +1,28 @@
 # Build Log: WINTERARC
 
-> Status: Phase 6 — Handoff Complete — PAUSED 1 WEEK (marketing + SEO/AdSense queue)
-> Last updated: 2026-09-23
+> Status: AdSense site prepared & verified — verification live, content pages shipped, awaiting AdSense review
+> Last updated: 2026-12-09
 
-## 0. Session Log — 2026-09-23 (Cloudflare stack)
+## 0. Session Log — 2026-12-09 (AdSense verification + content pages)
+- **Goal:** get `winterarc.online` approved for AdSense, reusing the **same AdSense account/publisher ID** as pharmguess (`ca-pub-6587492738484681`). ID is per account, not per site — add `winterarc.online` as a new Site in AdSense.
+- **Verification assets:** added `<meta name="google-adsense-account" ...>` + `adsbygoogle.js?client=ca-pub-6587492738484681` to `winter_arc.html` and all templates. Created root `ads.txt` (`google.com, ca-pub-6587492738484681, DIRECT, f08c47fec0942fa0`), wired into `scripts/build-public.mjs`, added `/ads.txt` to `_routes.json` exclude.
+- **robots.txt:** allow `Mediapartners-Google`, `AdsBot-Google`, `AdsBot-Google-Mobile` (ads crawlers).
+- **Privacy Policy (critical):** removed "No advertising cookies", added **Advertising & Third-Party Cookies (Google AdSense)** section (DART, opt-outs: google.com/settings/ads, aboutads.info, youronlinechoices.eu, policies.google.com/technologies/partner-sites, EEA consent note), added advertising-partner sharing bullet, renumbered sections 4–13.
+- **New content pages (original, AdSense "thin content" fix):** `/about` (AboutPage), `/contact` (ContactPage), `/guides` hub (CollectionPage), `/guides/what-is-winter-arc`, `/guides/90-day-winter-arc`, `/guides/winter-arc-vs-75-hard` (~600–900 words each, `Article` JSON-LD). Templates live in `templates/` + `templates/guides/`; build copies them. Footer nav (homepage + legal pages) now: About · Guides · FAQ · Terms · Privacy · Contact + Support.
+- **sitemap.xml:** now 10 URLs incl. `/guides/*`, `/about`, `/contact`; lastmod 2026-12-09.
+- **Deploy:** `npm run deploy` (Wrangler → Cloudflare Pages project `winterarc`, branch `main`, preview host `*.winterarc-av3.pages.dev`). Verified live (200 + code present): `/`, `/about`, `/contact`, `/guides/*` (`/guides` → 308 `/guides/`), `ads.txt` served `text/plain`, sitemap lists new URLs.
+- **Search Console:** requested indexing for 8 URLs; last 3 (`/faq`, `/terms`, `/privacy`) hit the **daily indexing quota** — they are in the sitemap and will be discovered automatically. Sitemap status **Success** (last read 3 Dec — resubmit to refresh the "discovered pages" count).
+- **Git:** commit `df53971` *"feat: add AdSense verification, About/Contact/Guides pages & sitemap updates"* pushed to `origin/main` (`main` in sync). `promo/` left untracked.
+
+### Resume checklist (next login)
+1. AdSense → **Sites → winterarc.online**: code snippet is already live → tick "I've placed the code" → **Verify** (or use Ads.txt method — also live).
+2. AdSense → **Privacy & messaging**: enable a **GDPR/EEA consent message** (required to serve ads in EEA/UK).
+3. Once verified → **Request review**. Ads won't show until approved.
+4. Search Console: retry indexing `/faq`, `/terms`, `/privacy`; optionally **Resubmit** sitemap.
+5. After approval: add Auto Ads or manual ad units.
+6. Optional: `promo/` — commit it or add to `.gitignore`.
+
+## 0.1 Session Log — 2026-09-23 (Cloudflare stack)
 - Stack now: Cloudflare Pages + Functions (Hono, `src/`, `functions/[[path]].ts`) + Neon serverless Postgres (`crimson-cell-49210977` / `production`). Legacy FastAPI `app/` retained but inactive; `winter_arc.html` is the source, `public/` is built via `scripts/build-public.mjs`.
 - Fix 1 — task desc tick dead (`3ebe115`): blur/click race re-opened editing. Added `mousedown preventDefault` on edit btn + idempotent `stopEdit`. ✓ now saves + exits edit mode.
 - Fix 2 — streak stuck (`3ebe115`): `handleMissedStreakOnLoad` early-returned when `LAST_100` null, freezing stale streaks. Now resets `STREAK=0` when no/invalid `last_100_date` older than yesterday.
