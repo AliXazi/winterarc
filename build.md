@@ -1,7 +1,7 @@
 # Build Log: WINTERARC
 
-> Status: AdSense site prepared & verified — verification live, content pages shipped, awaiting AdSense review
-> Last updated: 2026-12-09
+> Status: AdSense "Low-value content" fix shipped 2026-12-19 — homepage content-first + 8 guides live, awaiting GSC indexing then re-request review
+> Last updated: 2026-12-19
 
 ## 0. Session Log — 2026-12-09 (AdSense verification + content pages)
 - **Goal:** get `winterarc.online` approved for AdSense, reusing the **same AdSense account/publisher ID** as pharmguess (`ca-pub-6587492738484681`). ID is per account, not per site — add `winterarc.online` as a new Site in AdSense.
@@ -21,6 +21,15 @@
 4. Search Console: retry indexing `/faq`, `/terms`, `/privacy`; optionally **Resubmit** sitemap.
 5. After approval: add Auto Ads or manual ad units.
 6. Optional: `promo/` — commit it or add to `.gitignore`.
+
+## 0.2 Session Log — 2026-12-19 (AdSense low-value fix, all phases)
+- **Trigger:** AdSense rejected `winterarc.online` — "Needs attention / Low-value content" (18 Dec 2026). `ads.txt` Authorised; same publisher account has pharmguess Ready, so account is healthy.
+- **Diagnosis (live + code audit):** homepage was app-only — ~430 crawlable words, default tasks existed only in JS `DEFAULTS` rendered into empty `#grid`, and Choose-Your-Arc/Level-1 modals auto-opened on first load over a `0/0` dashboard. Only 3 guides (650–960 words, dated Sep 2026).
+- **Phase 1 (homepage, root `winter_arc.html` = build source):** added static landing section below dashboard (What Is / How It Works incl. polygon math / Getting Started / Who It's For / FAQ / Go Deeper, ~900 words, links to all guides); pre-rendered the 3-card/8-task default protocol into `#grid` HTML (JS `render()` still replaces it); expanded hero copy; **preview-first onboarding** — new visitors see the populated dashboard and start via hero CTA `#startArcBtn`, no modal auto-open (Reset flow unchanged); JSON-LD `@graph` with Organization + WebSite + SoftwareApplication + FAQPage. Homepage crawlable words: ~430 → ~1,630.
+- **Phase 2 (content):** expanded 3 guides (what-is 791→1,275w with misconceptions + resolution comparison; 90-day 960→1,530w with week-by-week + worked polygon example; vs-75-hard 653→1,067w with hybrid setup + failure-mode analysis), dates/author schema → Dec 2026 / Person AliXazi. Added 5 guides (784–951w each): `winter-arc-rules-checklist`, `winter-arc-for-students`, `winter-arc-vs-dopamine-detox`, `winter-arc-rest-days-and-streak-recovery`, `best-winter-arc-habits`; hub cards + meta updated. About page: AliXazi maintainer section + Person schema (contact webmayhemx@gmail.com). Sitemap: 15 URLs, lastmod 2026-12-19 for changed pages. Synced stale `templates/winter_arc.html` copy to root (nothing reads it; app + build both use root).
+- **Phase 3 (build/verify):** `npm run build` clean; custom verifier (word counts, JSON-LD validity, internal-link resolution, `node --check` on inline JS) passed — only "broken" links are `/auth/*` Function routes (false positive). `npm run typecheck` clean; Cloudflare smoke tests passed against local wrangler on :8788 (`/health`, `/`, `/arc`, `/api/me`, `/api/winterarc` 401).
+- **Phase 4 (ship):** commit `33516bc` *"feat: AdSense low-value fix…"* pushed to `main`; `npm run deploy` → Cloudflare Pages deployment `b70cdac0.winterarc-av3.pages.dev`; verified live on `winterarc.online` (homepage landing section + Start CTA present, new guides 200, sitemap 15 URLs). `promo/` left untracked (pre-existing). Also included a pre-existing uncommitted FAQ wording fix ("Ads keep the site free…") aligning with the AdSense privacy section.
+- **Owner next steps (cannot be automated):** 1) Search Console → resubmit sitemap, request indexing for `/` + all 8 guides, confirm all 15 URLs indexed (Pages report); 2) wait until indexed (days, not minutes) and grab a few real visits/backlinks; 3) AdSense → Sites → winterarc.online → **Request review**. Do not re-request before indexing completes.
 
 ## 0.1 Session Log — 2026-09-23 (Cloudflare stack)
 - Stack now: Cloudflare Pages + Functions (Hono, `src/`, `functions/[[path]].ts`) + Neon serverless Postgres (`crimson-cell-49210977` / `production`). Legacy FastAPI `app/` retained but inactive; `winter_arc.html` is the source, `public/` is built via `scripts/build-public.mjs`.
