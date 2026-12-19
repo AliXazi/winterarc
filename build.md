@@ -31,6 +31,13 @@
 - **Phase 4 (ship):** commit `33516bc` *"feat: AdSense low-value fix…"* pushed to `main`; `npm run deploy` → Cloudflare Pages deployment `b70cdac0.winterarc-av3.pages.dev`; verified live on `winterarc.online` (homepage landing section + Start CTA present, new guides 200, sitemap 15 URLs). `promo/` left untracked (pre-existing). Also included a pre-existing uncommitted FAQ wording fix ("Ads keep the site free…") aligning with the AdSense privacy section.
 - **Owner next steps (cannot be automated):** 1) Search Console → resubmit sitemap, request indexing for `/` + all 8 guides, confirm all 15 URLs indexed (Pages report); 2) wait until indexed (days, not minutes) and grab a few real visits/backlinks; 3) AdSense → Sites → winterarc.online → **Request review**. Do not re-request before indexing completes.
 
+### Progress update — 2026-12-19 evening (GSC indexing in flight)
+- Sitemap resubmitted in Search Console (full-URL form `https://winterarc.online/sitemap.xml` — bare `sitemap.xml` returns "Invalid sitemap address" for this property). **Sitemap now shows 15 discovered pages** ✅.
+- Owner requested indexing for homepage + all 8 guides on 19 Dec. Pages report still shows Indexed 10 / Not indexed 7 with **Last update 14/12/2026** — report lag, expected; new URLs not yet processed.
+- Verified live meanwhile: `winterarc.online/guides/winter-arc-rules-checklist` → 200 with full content (browser-open works; Google crawl/index is the pending queue, normal 24–72h).
+- **Resume tomorrow:** 1) URL-inspect homepage — Last crawl must be ≥19 Dec; 2) URL-inspect the 5 new guides — wait for "Page is indexed"; 3) Pages report Indexed → 15. Only then AdSense → Sites → winterarc.online → **Request review**. If Indexed stuck at 10 after ~3 days, inspect the 3 "Not indexed" reasons (likely `/arc`/`/winter-arc` duplicates) before applying.
+- PharmGuess traffic note: no GA; Cloudflare Web Analytics beacon only. Wrangler OAuth lacks Zone Analytics permission (GraphQL authz denied), so visit numbers must be read in Cloudflare dashboard (pharmguess.in → Analytics & Logs → Traffic) / GSC Performance / AdSense. Last PharmGuess prod deploys ~1 week ago (Pages `pharmguess`, main).
+
 ## 0.1 Session Log — 2026-09-23 (Cloudflare stack)
 - Stack now: Cloudflare Pages + Functions (Hono, `src/`, `functions/[[path]].ts`) + Neon serverless Postgres (`crimson-cell-49210977` / `production`). Legacy FastAPI `app/` retained but inactive; `winter_arc.html` is the source, `public/` is built via `scripts/build-public.mjs`.
 - Fix 1 — task desc tick dead (`3ebe115`): blur/click race re-opened editing. Added `mousedown preventDefault` on edit btn + idempotent `stopEdit`. ✓ now saves + exits edit mode.
